@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomy of a Breach: E-Commerce Compromise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F8FF;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            max-height: 400px;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            line-height: 1;
+            color: #FF6700;
+        }
+        .flow-box {
+            background-color: white;
+            border: 2px solid #005A8D;
+        }
+        .flow-box-alert {
+            background-color: #FFFBEB;
+            border: 2px solid #FF6700;
+        }
+    </style>
+</head>
+<body class="text-[#005A8D]">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#005A8D] mb-4">Anatomy of a Breach</h1>
+            <p class="text-xl md:text-2xl text-[#FF6700] font-semibold">E-Commerce Infrastructure Compromise</p>
+        </header>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#005A8D]">Section 1: The Initial Compromise & Dwell Time</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-10 text-center">The incident began with a subtle, user-initiated action that led to a significant 48-hour detection failure. This "dwell time" allowed the attacker to establish a firm foothold long before any alert was generated.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                
+                <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-center mb-6">Initial Attack Path</h3>
+                    <div class="flex flex-col md:flex-row justify-around items-center space-y-4 md:space-y-0 md:space-x-4">
+                        <div class="text-center p-4 rounded-lg flow-box w-full md:w-1/3">
+                            <span class="text-5xl">🖥️</span>
+                            <h4 class="font-bold mt-2">1. IAV</h4>
+                            <p class="text-sm text-gray-600">Developer downloads malicious "AI Application" (WKS-HR-042).</p>
+                        </div>
+                        
+                        <div class="flow-arrow hidden md:block">→</div>
+                        <div class="flow-arrow md:hidden">↓</div>
+
+                        <div class="text-center p-4 rounded-lg flow-box w-full md:w-1/3">
+                            <span class="text-5xl">⏳</span>
+                            <h4 class="font-bold mt-2">2. Persistence</h4>
+                            <p class="text-sm text-gray-600">Attacker operates unimpeded, establishing WMI-based persistence.</p>
+                        </div>
+                        
+                        <div class="flow-arrow hidden md:block">→</div>
+                        <div class="flow-arrow md:hidden">↓</div>
+
+                        <div class="text-center p-4 rounded-lg flow-box-alert w-full md:w-1/3">
+                            <span class="text-5xl">🔔</span>
+                            <h4 class="font-bold mt-2">3. Alert</h4>
+                            <p class="text-sm text-gray-600">CrowdStrike detects malicious PowerShell execution.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#FF6700] text-white rounded-lg shadow-lg p-8 text-center flex flex-col justify-center h-full">
+                    <div class="text-7xl font-bold">48</div>
+                    <div class="text-3xl font-semibold">Hours</div>
+                    <p class="text-lg mt-2">Undetected Dwell Time</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#005A8D]">Section 2: Attacker's Toolkit & Objectives</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-10 text-center">Once persistence was achieved via a stealthy WMI subscription, the attacker focused on exfiltrating high-value credentials using a dual-channel Command & Control (C2) infrastructure.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-center mb-6">Core Objectives Met: Data Exfiltrated</h3>
+                    <div class="flex justify-around items-center h-full">
+                        <div class="text-center p-4">
+                            <span class="text-7xl">🔑</span>
+                            <h4 class="text-2xl font-bold mt-2 text-[#FF6700]">AWS Access Key</h4>
+                            <p class="text-gray-600">Gained full access to cloud infrastructure.</p>
+                        </div>
+                        <div class="text-center p-4">
+                            <span class="text-7xl">📦</span>
+                            <h4 class="text-2xl font-bold mt-2 text-[#FF6700]">Developer Vault</h4>
+                            <p class="text-gray-600">Exposed additional passwords and secrets.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-center mb-6">Dual C2 Infrastructure</h3>
+                    <ul class="divide-y divide-gray-200">
+                        <li class="py-4">
+                            <h4 class="text-lg font-semibold text-[#005A8D]">Primary C2: <span class="font-mono bg-gray-100 p-1 rounded">175.45.176.11</span></h4>
+                            <p class="text-gray-600 mt-1">Used for <span class="font-bold text-[#00A896]">hourly, uniform beaconing</span> (low-and-slow check-ins) via the WMI persistence script.</p>
+                        </li>
+                        <li class="py-4">
+                            <h4 class="text-lg font-semibold text-[#005A8D]">Secondary C2: <span class="font-mono bg-gray-100 p-1 rounded">203.0.113.55</span></h4>
+                            <p class="text-gray-600 mt-1">Used for <span class="font-bold text-[#FF6700]">non-uniform, bulk traffic</span>. This was the primary data exfiltration channel for the stolen vault and keys.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF6700]">Section 3: Active Sabotage & Lateral Movement</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-10 text-center">This was not just data theft. The attacker used the stolen AWS key from a Tor IP to actively sabotage backups and implant permanent backdoors in critical E-commerce containers.</p>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h3 class="text-xl font-semibold text-center mb-8">Attacker's Active "Hands-on-Keyboard" Phase</h3>
+                <div class="flex flex-col space-y-6">
+                    
+                    <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-6">
+                        <div class="text-center p-4 rounded-lg flow-box-alert w-full md:w-1/4">
+                            <span class="text-5xl">🕵️</span>
+                            <h4 class="font-bold mt-2">Attacker</h4>
+                            <p class="text-sm text-gray-600">Connects from <span class="font-bold">Tor IP</span></p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="text-center p-4 rounded-lg flow-box-alert w-full md:w-1/4">
+                            <span class="text-5xl">🔑</span>
+                            <h4 class="font-bold mt-2">Stolen AWS Key</h4>
+                            <p class="text-sm text-gray-600">Authenticates to AWS Console</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center flow-arrow">↓</div>
+
+                    <div class="flex flex-col md:flex-row items-stretch justify-center space-y-6 md:space-y-0 md:space-x-8">
+                        <div class="text-center p-6 rounded-lg flow-box-alert w-full md:w-2/5 shadow-inner">
+                            <span class="text-5xl">🗑️</span>
+                            <h4 class="font-bold mt-2 text-red-600">Action 1: Sabotage</h4>
+                            <p class="text-gray-700 mt-2">Actively <span class="font-bold">deletes EC2 snapshots</span> (backups) to prevent recovery.</p>
+                        </div>
+                        
+                        <div class="text-center p-6 rounded-lg flow-box-alert w-full md:w-2/5 shadow-inner">
+                            <span class="text-5xl">🚪</span>
+                            <h4 class="font-bold mt-2 text-red-600">Action 2: Backdoor</h4>
+                            <p class="text-gray-700 mt-2">Pushes <span class="font-bold">new SSH keys</span> into running containers to establish permanent, hidden access.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center flow-arrow">↓</div>
+
+                    <div class="text-center p-4 rounded-lg bg-red-800 text-white w-full md:w-1/2 mx-auto">
+                        <span class="text-5xl">💳</span>
+                        <h4 class="font-bold mt-2">Target: E-Commerce Containers</h4>
+                        <p class="text-sm text-red-100">Gains control of containers handling <span class="font-bold">Payment Processing & Age Verification</span>.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#005A8D]">Section 4: Incident Impact Summary</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-10 text-center">The combination of a long dwell time, successful data exfiltration, and active sabotage resulted in multiple areas of catastrophic and imminent risk to the organization.</p>
+            
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-semibold text-center mb-6">Severity of Findings</h3>
+                <div class="chart-container">
+                    <canvas id="riskChart"></canvas>
+                </div>
+                <p class="text-center text-gray-600 mt-4">This chart illustrates the assigned risk level for each key finding, with "Active Sabotage" representing the most severe and imminent threat to operations.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        (function() {
+            function processLabels(labels) {
+                return labels.map(label => {
+                    if (label.length > 16) {
+                        const words = label.split(' ');
+                        const newLabel = [];
+                        let line = '';
+                        words.forEach(word => {
+                            if ((line + word).length > 16) {
+                                newLabel.push(line.trim());
+                                line = word + ' ';
+                            } else {
+                                line += word + ' ';
+                            }
+                        });
+                        newLabel.push(line.trim());
+                        return newLabel;
+                    }
+                    return label;
+                });
+            }
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const riskData = {
+                labels: processLabels([
+                    'Initial Access (IAV)', 
+                    'Detection Failure (Dwell Time)', 
+                    'Persistence (WMI)', 
+                    'C2 Communication', 
+                    'Data Theft (Key/Vault)', 
+                    'Active Sabotage (Snapshot Deletion)'
+                ]),
+                datasets: [{
+                    label: 'Risk Score (1-7)',
+                    data: [3, 4, 5, 5, 6, 7],
+                    backgroundColor: [
+                        '#FFB000', 
+                        '#FFB000', 
+                        '#FF6700', 
+                        '#FF6700', 
+                        '#D63031', 
+                        '#B00020' 
+                    ],
+                    borderColor: [
+                        '#FFB000', 
+                        '#FFB000', 
+                        '#FF6700', 
+                        '#FF6700', 
+                        '#D63031', 
+                        '#B00020' 
+                    ],
+                    borderWidth: 1
+                }]
+            };
+
+            const riskConfig = {
+                type: 'bar',
+                data: riskData,
+                options: {
+                    indexAxis: 'y',
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 7,
+                            title: {
+                                display: true,
+                                text: 'Assigned Risk Level (Higher is worse)'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                autoSkip: false
+                            }
+                        }
+                    }
+                }
+            };
+
+            var riskChartCtx = document.getElementById('riskChart').getContext('2d');
+            new Chart(riskChartCtx, riskConfig);
+
+        })();
+    </script>
+
+</body>
+</html>
